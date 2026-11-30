@@ -1,0 +1,21 @@
+Station,Satellite,Distance_km,Coverage_Status
+Station-A,SAT-1,311.62,Within Coverage
+Station-A,SAT-2,3277.05,Outside Coverage
+Station-A,SAT-3,6443.33,Outside Coverage
+Station-A,SAT-4,8956.83,Outside Coverage
+Station-A,SAT-5,13373.26,Outside Coverage
+Station-B,SAT-1,3655.47,Outside Coverage
+Station-B,SAT-2,589.89,Within Coverage
+Station-B,SAT-3,3099.14,Outside Coverage
+Station-B,SAT-4,7117.3,Outside Coverage
+Station-B,SAT-5,11543.13,Outside Coverage
+Station-C,SAT-1,9765.62,Outside Coverage
+Station-C,SAT-2,7436.14,Outside Coverage
+Station-C,SAT-3,6640.39,Outside Coverage
+Station-C,SAT-4,776.86,Within Coverage
+Station-C,SAT-5,3809.57,Outside Coverage
+Station-D,SAT-1,12196.25,Outside Coverage
+Station-D,SAT-2,9000.7,Outside Coverage
+Station-D,SAT-3,6727.44,Outside Coverage
+Station-D,SAT-4,3499.85,Outside Coverage
+Station-D,SAT-5,2980.69,Outside Coverage
