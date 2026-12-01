@@ -1,0 +1,6 @@
+Component,Function
+Circulation Fan,Moves air through the circulation loop
+Supply Duct,Carries conditioned air toward the suit
+Suit Interior,Represents the astronaut's enclosed environment
+Return Duct,Carries return air from the suit
+Cooling and Filter Unit,Conceptually removes excess heat and contaminants
