@@ -1,0 +1,7 @@
+Propulsion,Type,Specific_Impulse_s
+LOX + LH2,Liquid,450
+LOX + RP-1,Liquid,330
+N2O4 + MMH,Liquid,320
+Hall Effect Ion,Ion,1600
+Gridded Ion,Ion,3000
+Xenon Ion,Ion,3500
