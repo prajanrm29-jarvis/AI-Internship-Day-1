@@ -1,9 +1,16 @@
 
 {
     "dataset_size": 100,
-    "test_size": 0.2,
     "random_state": 42,
-    "outlier_factor": 1.5,
-    "output_directory": "output"
+    "output_directory": "output",
+    "numeric_features": [
+        "age",
+        "wait_days",
+        "appointment_duration"
+    ],
+    "distribution_features": [
+        "age",
+        "wait_days",
+        "appointment_duration"
+    ]
 }
-

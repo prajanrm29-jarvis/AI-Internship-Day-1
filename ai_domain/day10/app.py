@@ -5,19 +5,26 @@ import time
 import numpy as np
 import pandas as pd
 
-from preprocessing import preprocess_data
+from visualization import (
+    validate_data,
+    create_correlation_plot,
+    create_distribution_plots,
+    create_department_plot
+)
 
 
 def create_sample_data(size, random_state):
-    if size < 20:
-        raise ValueError("Dataset size must be at least 20")
+    if not isinstance(size, int) or size < 10:
+        raise ValueError(
+            "Dataset size must be an integer of at least 10"
+        )
 
     rng = np.random.default_rng(random_state)
 
     data = pd.DataFrame({
-        "age": rng.integers(18, 80, size),
-        "wait_days": rng.integers(0, 30, size),
-        "appointment_duration": rng.integers(10, 90, size),
+        "age": rng.integers(18, 80, size).astype(float),
+        "wait_days": rng.integers(0, 30, size).astype(float),
+        "appointment_duration": rng.integers(10, 90, size).astype(float),
         "department": rng.choice(
             ["Cardiology", "Neurology", "General", "Dental"],
             size
@@ -25,15 +32,11 @@ def create_sample_data(size, random_state):
         "appointment_type": rng.choice(
             ["Regular", "Emergency", "Follow-up"],
             size
-        ),
-        "no_show": rng.integers(0, 2, size)
+        )
     })
 
-    if size >= 20:
-        data.loc[0, "age"] = np.nan
-        data.loc[1, "department"] = None
-        data.loc[2, "wait_days"] = 150
-        data.loc[3, "appointment_duration"] = np.nan
+    data.loc[0, "age"] = np.nan
+    data.loc[1, "wait_days"] = np.nan
 
     return data
 
@@ -49,54 +52,49 @@ def main():
         config["random_state"]
     )
 
+    validate_data(data)
+
     output_dir = config["output_directory"]
     os.makedirs(output_dir, exist_ok=True)
 
     data.to_csv(
-        os.path.join(output_dir, "raw_appointments.csv"),
+        os.path.join(output_dir, "appointments.csv"),
         index=False
     )
 
-    train_data, test_data, preprocessing_time = preprocess_data(
+    correlation = create_correlation_plot(
         data,
-        test_size=config["test_size"],
-        random_state=config["random_state"],
-        factor=config["outlier_factor"]
+        output_dir
     )
 
-    train_data.to_csv(
-        os.path.join(output_dir, "train_data.csv"),
-        index=False
+    create_distribution_plots(data, output_dir)
+
+    create_department_plot(data, output_dir)
+
+    correlation.to_csv(
+        os.path.join(output_dir, "correlation_results.csv")
     )
 
-    test_data.to_csv(
-        os.path.join(output_dir, "test_data.csv"),
-        index=False
-    )
+    execution_time = time.perf_counter() - start_time
 
-    total_time = time.perf_counter() - start_time
-
-    timing = {
-        "preprocessing_time_seconds": preprocessing_time,
-        "total_execution_time_seconds": total_time,
-        "training_rows": len(train_data),
-        "testing_rows": len(test_data),
-        "processed_features": len(train_data.columns) - 1
+    report = {
+        "dataset_rows": len(data),
+        "dataset_columns": len(data.columns),
+        "execution_time_seconds": execution_time,
+        "charts_created": 5
     }
 
     with open(
         os.path.join(output_dir, "execution_report.json"),
         "w"
     ) as file:
-        json.dump(timing, file, indent=4)
+        json.dump(report, file, indent=4)
 
-    print("Hospital Appointment Preprocessing Completed!")
-    print("Training records:", len(train_data))
-    print("Testing records:", len(test_data))
-    print("Processed features:", len(train_data.columns) - 1)
-    print(f"Preprocessing time: {preprocessing_time:.6f} seconds")
-    print(f"Total execution time: {total_time:.6f} seconds")
-    print("Output folder:", output_dir)
+    print("Hospital Appointment Visualizations Completed!")
+    print("Dataset shape:", data.shape)
+    print("Charts created:", report["charts_created"])
+    print(f"Execution time: {execution_time:.6f} seconds")
+    print("Output directory:", output_dir)
 
 
 if __name__ == "__main__":
