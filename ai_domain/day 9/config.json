@@ -1,0 +1,13 @@
+
+{
+    "input_file": "appointments.csv",
+    "output_file": "processed_appointments.csv",
+    "date_format": "%Y-%m-%d",
+    "required_columns": [
+        "appointment_id",
+        "patient_name",
+        "doctor",
+        "appointment_date",
+        "status"
+    ]
+}

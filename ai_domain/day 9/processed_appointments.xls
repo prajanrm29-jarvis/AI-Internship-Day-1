@@ -1,0 +1,6 @@
+appointment_id,patient_name,doctor,appointment_date,status
+101,Arun,Dr. Ravi,2026-12-08,Booked
+103,Rahul,Dr. Priya,2026-12-08,Booked
+102,Priya,Dr. Kumar,2026-12-09,Completed
+105,Kumar,Dr. Kumar,2026-12-09,Booked
+104,Meena,Dr. Ravi,2026-12-10,Cancelled
