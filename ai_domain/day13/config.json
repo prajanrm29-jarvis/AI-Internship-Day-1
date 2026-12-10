@@ -1,0 +1,5 @@
+{
+    "record_count": 5000,
+    "random_seed": 42,
+    "output_file": "numpy_results.csv"
+}
