@@ -1,0 +1,6 @@
+{
+  "record_count": 10000,
+  "random_seed": 42,
+  "input_file": "data/products.csv",
+  "output_dir": "output"
+}
