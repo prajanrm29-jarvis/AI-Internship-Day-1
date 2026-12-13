@@ -1,0 +1,1 @@
+{"seed":42,"record_count":20000,"generation_records":100,"batch_size":8,"model_name":"sshleifer/tiny-gpt2","max_new_tokens":40,"input_file":"data/products.csv","output_dir":"outputs"}
