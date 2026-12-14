@@ -1,0 +1,7 @@
+{
+  "record_count": 25000,
+  "random_seed": 42,
+  "output_dir": "outputs",
+  "distance_weight": 1.0,
+  "time_weight": 0.25
+}

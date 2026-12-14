@@ -1,0 +1,1 @@
+Store each order as a row with distance, preparation time, travel time, and order value. Normalize columns because units differ. Use matrix multiplication for weighted scores and axis operations for means and row totals. Keep weights and record count in config.json.

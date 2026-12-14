@@ -1,0 +1,1 @@
+numpy\npandas\nmatplotlib\njupyterlab\nipykernel\npytest
