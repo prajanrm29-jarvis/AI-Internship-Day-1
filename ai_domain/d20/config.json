@@ -1,0 +1,6 @@
+{
+  "record_count": 40000, "random_seed": 42,
+  "output_dir": "outputs", "model_name": "sshleifer/tiny-gpt2",
+  "max_new_tokens": 60, "temperature": 0.8,
+  "use_fallback_if_model_unavailable": true
+}
