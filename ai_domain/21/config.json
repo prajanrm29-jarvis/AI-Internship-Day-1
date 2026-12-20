@@ -1,0 +1,8 @@
+{
+  "dataset_path": "data/attendance_45000.csv",
+  "output_dir": "outputs",
+  "record_target": 45000,
+  "attendance_eligibility_percent": 75.0,
+  "random_seed": 21,
+  "benchmark_repeats": 5
+}
