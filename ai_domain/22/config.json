@@ -1,0 +1,10 @@
+{
+  "input_path": "data/attendance_raw.csv",
+  "output_dir": "outputs",
+  "expected_records": 50000,
+  "attendance_threshold": 75.0,
+  "test_size": 0.2,
+  "random_state": 22,
+  "max_missing_fraction": 0.25,
+  "charts_dir": "outputs/charts"
+}
