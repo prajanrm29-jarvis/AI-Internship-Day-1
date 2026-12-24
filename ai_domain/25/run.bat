@@ -1,0 +1,1 @@
+@echo off\ncall conda activate finance_tracker\npython setup_check.py\n
