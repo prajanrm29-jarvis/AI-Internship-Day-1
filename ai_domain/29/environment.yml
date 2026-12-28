@@ -1,0 +1,13 @@
+name: job-board-day29
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - jupyterlab
+  - notebook
+  - numpy
+  - pandas
+  - matplotlib
+  - pip:
+      - pytest
