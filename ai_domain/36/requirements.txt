@@ -1,0 +1,1 @@
+torch>=2.2\ntorchvision>=0.17\ntransformers>=4.40\naccelerate>=0.28\npython-dotenv>=1.0\npytest>=8.0\n
